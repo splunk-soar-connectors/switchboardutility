@@ -130,10 +130,14 @@ class SwitchboardConnector(phantom.BaseConnector):
             repositories = self._get_rest_data(uri)
             for repository in repositories:
                 self.__print(json.dumps(repository), True)
-                cache[repository["name"]] = self._get_playbooks(repository["id"], repository["name"])
+                cache[repository["name"]] = self._get_playbooks(
+                    repository["id"], repository["name"]
+                )
             state = {}
             state["cache"] = cache
-            state["timestamp"] = int((datetime.datetime.now() - datetime.datetime(1970, 1, 1)).total_seconds())
+            state["timestamp"] = int(
+                (datetime.datetime.now() - datetime.datetime(1970, 1, 1)).total_seconds()
+            )
             self.save_state(state)
             self.__print(f"Finish: _cache_playbooks(): {datetime.datetime.now()}", True)
             return phantom.APP_SUCCESS
@@ -143,7 +147,9 @@ class SwitchboardConnector(phantom.BaseConnector):
 
     def _get_playbooks(self, repo_id, repo_name):
         self.__print(f"Start: _get_playbooks(): {datetime.datetime.now()}", True)
-        playbook_endpoint = f'rest/playbook?_filter_scm={repo_id}&_filter_name__contains=": "&page_size=0'
+        playbook_endpoint = (
+            f'rest/playbook?_filter_scm={repo_id}&_filter_name__contains=": "&page_size=0'
+        )
         playbook_data = self._get_rest_data(playbook_endpoint)
         lookup = {}
         for playbook in playbook_data:
@@ -167,7 +173,12 @@ class SwitchboardConnector(phantom.BaseConnector):
         self.__print("_run_playbook()", True)
         success = False
         uri = "rest/playbook_run"
-        data = {"container_id": self.get_container_id(), "playbook_id": playbook_string, "scope": "all", "run": "true"}
+        data = {
+            "container_id": self.get_container_id(),
+            "playbook_id": playbook_string,
+            "scope": "all",
+            "run": "true",
+        }
         if self._post_rest_data(uri, data) is not None:
             success = True
         return success
@@ -230,7 +241,9 @@ class SwitchboardConnector(phantom.BaseConnector):
                 action_result.add_data({"match_found": False})
                 action_result.add_data({"matches": None})
             self.__print(f"{len(executed_playbooks)} playbooks executed", False)
-            action_result.set_status(phantom.APP_SUCCESS, f"Successfully executed {len(executed_playbooks)} playbooks")
+            action_result.set_status(
+                phantom.APP_SUCCESS, f"Successfully executed {len(executed_playbooks)} playbooks"
+            )
             self.__print(f"Finish: _execute_playbooks(): {datetime.datetime.now()}", True)
             return phantom.APP_SUCCESS
         except Exception as e:
@@ -262,7 +275,10 @@ class SwitchboardConnector(phantom.BaseConnector):
         try:
             self.__print(state["cache"], False)
         except:
-            self.__print("State file does not contain a playbook cache yet. Turn on polling to cache playbooks", False)
+            self.__print(
+                "State file does not contain a playbook cache yet. Turn on polling to cache playbooks",
+                False,
+            )
         test_url = f"{self._get_base_url()}/rest/version"
         self.__print(f"Attempting HTTP GET for {test_url}", False)
         response = None
@@ -277,9 +293,13 @@ class SwitchboardConnector(phantom.BaseConnector):
             self.__print("Passed connection test", False)
             return action_result.set_status(phantom.APP_SUCCESS)
         else:
-            self.__print(f"Failed to reach test url: {test_url}\nCheck your hostname config value", False)
+            self.__print(
+                f"Failed to reach test url: {test_url}\nCheck your hostname config value", False
+            )
             self.__print("Failed connection test", False)
-            return action_result.set_status(phantom.APP_ERROR, f"Failed to reach test url {test_url}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Failed to reach test url {test_url}"
+            )
 
     def handle_action(self, param):
         ret_val = phantom.APP_SUCCESS
