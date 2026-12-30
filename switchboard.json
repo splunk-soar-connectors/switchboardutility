@@ -7,7 +7,10 @@
     "logo": "switchboard.svg",
     "logo_dark": "switchboard_dark.svg",
     "product_name": "Switchboard",
-    "python_version": "3",
+    "python_version": "3.9, 3.13",
+    "pip313_dependencies": {
+        "wheel": []
+    },
     "product_version_regex": ".*",
     "publisher": "Mhike",
     "license": "Copyright (c) Mhike, 2022-2025",
@@ -15,7 +18,7 @@
     "utctime_updated": "2025-07-23T14:56:46.610861Z",
     "package_name": "phantom_switchboard",
     "main_module": "switchboard_connector.py",
-    "min_phantom_version": "4.9.0",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "contributors": [
         {

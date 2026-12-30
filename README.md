@@ -4,7 +4,7 @@ Publisher: Mhike \
 Connector Version: 1.0.2 \
 Product Vendor: Mhike \
 Product Name: Switchboard \
-Minimum Product Version: 4.9.0
+Minimum Product Version: 7.0.0
 
 The Switchboard app manages various operations used in executing SOAR playbooks
 
