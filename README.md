@@ -1,7 +1,7 @@
 # Switchboard
 
 Publisher: Mhike <br>
-Connector Version: 1.1.0 <br>
+Connector Version: 1.1.1 <br>
 Product Vendor: Mhike <br>
 Product Name: Switchboard <br>
 Minimum Product Version: 7.0.0
