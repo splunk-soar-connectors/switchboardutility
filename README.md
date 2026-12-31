@@ -1,9 +1,9 @@
 # Switchboard
 
-Publisher: Mhike \
-Connector Version: 1.1.0 \
-Product Vendor: Mhike \
-Product Name: Switchboard \
+Publisher: Mhike <br>
+Connector Version: 1.1.0 <br>
+Product Vendor: Mhike <br>
+Product Name: Switchboard <br>
 Minimum Product Version: 7.0.0
 
 The Switchboard app manages various operations used in executing SOAR playbooks
@@ -20,15 +20,15 @@ VARIABLE | REQUIRED | TYPE | DESCRIPTION
 
 ### Supported Actions
 
-[test connectivity](#action-test-connectivity) - Validate connectivity to the Splunk SOAR instance \
-[run playbooks](#action-run-playbooks) - Identify and execute matching playbooks \
+[test connectivity](#action-test-connectivity) - Validate connectivity to the Splunk SOAR instance <br>
+[run playbooks](#action-run-playbooks) - Identify and execute matching playbooks <br>
 [on poll](#action-on-poll) - Update the cached playbooks used by switchboard
 
 ## action: 'test connectivity'
 
 Validate connectivity to the Splunk SOAR instance
 
-Type: **test** \
+Type: **test** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -43,7 +43,7 @@ No Output
 
 Identify and execute matching playbooks
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 Based on the standard naming conventions used by the switchboard app, run all matching playbooks in the playbook cache.
@@ -75,7 +75,7 @@ summary.total_objects_successful | numeric | | |
 
 Update the cached playbooks used by switchboard
 
-Type: **ingest** \
+Type: **ingest** <br>
 Read only: **False**
 
 #### Action Parameters
@@ -90,7 +90,7 @@ ______________________________________________________________________
 
 Auto-generated Splunk SOAR Connector documentation.
 
-Copyright 2025 Splunk Inc.
+Copyright 2026 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
