@@ -103,9 +103,7 @@ class SwitchboardConnector(phantom.BaseConnector):
     def _is_cache_valid(self, timestamp):
         expiration = self.get_config()["cache_expiration"]
         now = int((datetime.datetime.now() - datetime.datetime(1970, 1, 1)).total_seconds())
-        if now - timestamp < expiration:
-            return True
-        return False
+        return bool(now - timestamp < expiration)
 
     def _get_cache(self, repo_id, repo_name):
         self.load_state()
