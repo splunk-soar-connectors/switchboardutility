@@ -29,12 +29,12 @@ class SwitchboardConnector(phantom.BaseConnector):
         print_debug = False
         try:
             print_debug = self.get_config()["debug"]
-        except:
+        except BaseException:
             pass
         message = "Failed to cast message to string"
         try:
             message = str(value)
-        except:
+        except BaseException:
             pass
         if print_debug or self.is_polling_action:
             self.debug_print(self.__class__.__name__, message)
@@ -56,7 +56,7 @@ class SwitchboardConnector(phantom.BaseConnector):
                     return content
             else:
                 return None
-        except:
+        except BaseException:
             return None
 
     def _post_rest_data(self, endpoint, dictionary):
@@ -74,7 +74,7 @@ class SwitchboardConnector(phantom.BaseConnector):
                     return content
             else:
                 return None
-        except:
+        except BaseException:
             return None
 
     def _get_base_url(self):
@@ -161,7 +161,7 @@ class SwitchboardConnector(phantom.BaseConnector):
                     else:
                         lookup[type_key] = []
                         lookup[type_key].append(name)
-                except:
+                except BaseException:
                     pass
         self.__print(str(lookup), True)
         self.__print(f"Finish: _get_playbooks(): {datetime.datetime.now()}", True)
@@ -272,7 +272,7 @@ class SwitchboardConnector(phantom.BaseConnector):
         state = self.get_state()
         try:
             self.__print(state["cache"], False)
-        except:
+        except BaseException:
             self.__print(
                 "State file does not contain a playbook cache yet. Turn on polling to cache playbooks",
                 False,
@@ -283,7 +283,7 @@ class SwitchboardConnector(phantom.BaseConnector):
         try:
             response = phantom.requests.get(test_url, verify=False, timeout=30)
             self.__print(response.status_code, True)
-        except:
+        except BaseException:
             pass
         if response and 199 < response.status_code < 300:
             version = json.loads(response.text)["version"]
